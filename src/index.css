@@ -1,0 +1,151 @@
+:root {
+  /* Light Theme Colors (Natural, Soft, Cotton-inspired) */
+  --bg-primary: #FAF9F6;      /* Soft alabaster white */
+  --bg-secondary: #F4F1EA;    /* Muted linen beige */
+  --text-primary: #1C1B18;    /* Warm obsidian */
+  --text-secondary: #706B63;  /* Sage/driftwood grey */
+  --accent: #A37F60;          /* Cotton stem taupe/brown */
+  --accent-hover: #866549;
+  --accent-light: #F0EAE1;
+  --border-color: #E8E3D9;
+  --error: #C85A53;
+  --success: #639F7F;
+  --glass-bg: rgba(250, 249, 246, 0.85);
+  --glass-border: rgba(232, 227, 217, 0.6);
+  --overlay-bg: rgba(28, 27, 24, 0.4);
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(28, 27, 24, 0.04);
+  --shadow-md: 0 12px 32px rgba(28, 27, 24, 0.08);
+  --shadow-lg: 0 24px 48px rgba(28, 27, 24, 0.12);
+
+  /* Typography */
+  --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  
+  /* Layout */
+  --max-width: 1400px;
+  --header-height: 80px;
+
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Dark Theme Override */
+[data-theme="dark"] {
+  --bg-primary: #12110F;
+  --bg-secondary: #1E1D1A;
+  --text-primary: #F4F1EA;
+  --text-secondary: #A09A8F;
+  --accent: #CFA683;
+  --accent-hover: #E8C19F;
+  --accent-light: #2A2824;
+  --border-color: #2D2B27;
+  --glass-bg: rgba(18, 17, 15, 0.85);
+  --glass-border: rgba(45, 43, 39, 0.6);
+  --overlay-bg: rgba(0, 0, 0, 0.6);
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 24px 48px rgba(0, 0, 0, 0.6);
+}
+
+/* Global Reset & Base Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.6;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: color 0.2s ease;
+}
+
+/* Typography Utility */
+h1, h2, h3, h4 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+/* Smooth Scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* App Wrapper Layout */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex-grow: 1;
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 2rem;
+  box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+  .main-content {
+    padding: 0 1rem;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* Micro Animations & Utilities */
+.fade-in {
+  animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Glassmorphism Classes */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+}
